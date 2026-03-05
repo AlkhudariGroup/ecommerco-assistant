@@ -446,36 +446,35 @@ export class GdmLiveAudio extends LitElement {
         </video>
         <img class="logo" src="/logo.png" alt="Logo" />
         
-        ${!this.isAuthenticated
-          ? html`<div id="sign-in-container"></div>`
-          : html`
-              <div class="status-bar">
-                <div class="status-dot ${isConnected ? 'connected' : ''}"></div>
-                <span>${isConnected ? 'Connected' : 'Disconnected'}</span>
-              </div>
+        <!-- Auth Container (Hidden if authenticated or error) -->
+        ${!this.isAuthenticated ? html`<div id="sign-in-container"></div>` : ''}
 
-              <div class="chat-container">
-                <div class="chat-messages">
-                  ${this.messages.map(
-                    (msg) => html`
-                      <div class="message ${msg.role}">
-                        ${msg.text}
-                      </div>
-                    `,
-                  )}
+        <div class="status-bar" style="${!this.isAuthenticated ? 'display:none' : ''}">
+          <div class="status-dot ${isConnected ? 'connected' : ''}"></div>
+          <span>${isConnected ? 'Connected' : 'Disconnected'}</span>
+        </div>
+
+        <div class="chat-container" style="${!this.isAuthenticated ? 'display:none' : ''}">
+          <div class="chat-messages">
+            ${this.messages.map(
+              (msg) => html`
+                <div class="message ${msg.role}">
+                  ${msg.text}
                 </div>
-                <div class="chat-input">
-                  <input
-                    type="text"
-                    placeholder="Type a command..."
-                    .value=${this.inputText}
-                    @input=${(e: any) => (this.inputText = e.target.value)}
-                    @keydown=${(e: any) => e.key === 'Enter' && this.sendMessage()}
-                  />
-                  <button @click=${this.sendMessage}>Send</button>
-                </div>
-              </div>
-            `}
+              `,
+            )}
+          </div>
+          <div class="chat-input">
+            <input
+              type="text"
+              placeholder="Type a command..."
+              .value=${this.inputText}
+              @input=${(e: any) => (this.inputText = e.target.value)}
+              @keydown=${(e: any) => e.key === 'Enter' && this.sendMessage()}
+            />
+            <button @click=${this.sendMessage}>Send</button>
+          </div>
+        </div>
       </div>
     `;
   }
