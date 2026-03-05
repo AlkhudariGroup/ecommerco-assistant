@@ -12,6 +12,7 @@
     "@clerk/clerk-js": "^6.0.0",
     "@google/genai": "^1.15.0",
     "@lit/context": "^1.1.5",
+    "@vercel/analytics": "^1.6.1",
     "lit": "^3.3.0",
     "three": "^0.176.0"
   },

@@ -6,10 +6,13 @@
 
 import {GoogleGenAI, LiveServerMessage, Modality, Session} from '@google/genai';
 import { Clerk } from '@clerk/clerk-js';
+import { inject } from '@vercel/analytics';
 import {LitElement, css, html} from 'lit';
 import {customElement, state} from 'lit/decorators.js';
 import {createBlob, decode, decodeAudioData} from './utils';
 import './visual-3d';
+
+inject();
 
 const clerkPubKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
